@@ -1,0 +1,36 @@
+{
+  "firmware": {
+    "source": "firmware/main.ino",
+    "language": "arduino",
+    "duration_ms": 2000,
+    "diagram": {
+      "version": 1,
+      "board": "esp32-s3-devkitc-1",
+      "parts": [
+        { "id": "mcu", "type": "esp32-s3-devkitc-1" },
+        { "id": "r1", "type": "resistor", "attrs": { "value": "330" }
+        },
+        { "id": "led1", "type": "led", "attrs": { "color": "red" }
+        },
+        { "id": "bme1", "type": "bme280" }
+      ],
+      "wires": [
+        { "from": "mcu:GPIO2", "to": "r1:1" },
+        { "from": "r1:2", "to": "led1:A" },
+        { "from": "led1:C", "to": "mcu:GND" },
+        { "from": "mcu:GPIO8", "to": "bme1:SDA" },
+        { "from": "mcu:GPIO9", "to": "bme1:SCL" },
+        { "from": "mcu:3V3", "to": "bme1:VCC" },
+        { "from": "mcu:GND", "to": "bme1:GND" }
+      ]
+    },
+    "oracle": {
+      "serial": [
+        { "contains": "sensor id 0x60" }
+      ],
+      "gpio_edges": [
+        { "pin": "GPIO2", "min_edges": 6, "max_edges": 8 }
+      ]
+    }
+  }
+}

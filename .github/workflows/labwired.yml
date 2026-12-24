@@ -1,0 +1,10 @@
+name: LabWired
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: w1ne/labwired-ci-action@v1
+        with: { api-key: "${{ secrets.LABWIRED_API_KEY }}" }
