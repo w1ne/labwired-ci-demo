@@ -1,6 +1,6 @@
 #include <Wire.h>
 const int LED = 2;
-const uint8_t BME280 = 0x76;
+const uint8_t BME280 = 0x77;
 void setup() {
   Serial.begin(115200);
   pinMode(LED, OUTPUT);
